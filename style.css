@@ -65,6 +65,10 @@ section{padding:68px 0}
 .app-hero .btn{background:#fff;color:var(--blue);box-shadow:0 5px 0 #062f8f}
 .app-hero .btn.off{background:#9db6ee;color:#fff}
 
+.app-hero.cn{background:linear-gradient(180deg,#05461f,#0b7a35)}
+.app-hero.cn p{color:#e3f5e8}
+.app-hero.cn .btn.off{background:#ffd21f;color:#05461f;box-shadow:none}
+
 footer{padding:34px 0;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{color:var(--blue);font-weight:700}
