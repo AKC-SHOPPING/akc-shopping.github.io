@@ -12,6 +12,26 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,800&display=swap" rel="stylesheet">
+<style>
+.dl{display:flex;align-items:center;gap:12px;width:100%;max-width:460px;background:#fff;color:var(--ink);text-decoration:none;border-radius:30px;padding:11px 12px 11px 18px;box-shadow:0 7px 0 #062f8f;transition:transform .15s,box-shadow .15s}
+.dl:hover{transform:translateY(3px);box-shadow:0 4px 0 #062f8f}
+.dl:active{transform:translateY(7px);box-shadow:0 0 0 #062f8f}
+.dl .and{width:38px;height:38px;flex:none}
+.dl .dv{width:2px;align-self:stretch;margin:4px 2px;background:#c5d6fa;flex:none}
+.dl .dt{flex:1;min-width:0;display:flex;flex-direction:column}
+.dl .dt strong{font-family:"Montserrat","Segoe UI",Arial,sans-serif;font-style:italic;font-weight:800;color:var(--blue);font-size:clamp(15px,4.6vw,21px);line-height:1.15;letter-spacing:-.02em}
+.dl .dt>span{font-size:13px;color:#555;font-weight:500;margin-top:3px}
+.dl .go{width:48px;height:48px;border-radius:50%;background:var(--blue);display:grid;place-items:center;flex:none}
+.dl .go svg{width:23px;height:23px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.stats{display:flex;gap:32px;margin-top:30px}
+.stat{display:flex;flex-direction:column}
+.stat[hidden]{display:none}
+.stat b{font-family:var(--head);font-weight:800;font-size:clamp(24px,7vw,34px);line-height:1;letter-spacing:-.03em}
+.stat span{font-size:13px;color:#d6e3ff;margin-top:6px;font-weight:600}
+@media (max-width:420px){.dl .dv{display:none}.dl .and{width:30px;height:30px}.dl .go{width:40px;height:40px}.dl .go svg{width:20px;height:20px}.dl{padding:10px 10px 10px 14px;gap:10px}}
+@media (prefers-reduced-motion:reduce){.dl{transition:none}}
+</style>
 </head>
 <body>
 
@@ -30,7 +50,21 @@
       <h1>Tenga</h1>
       <p>Paste a link, choose the quality, and save the video or photos to your phone. No account needed.</p>
 
-      <a class="btn" id="get" href="https://github.com/AKC-SHOPPING/tenga-releases/releases/latest/download/Tenga.apk">Download for Android</a>
+      <a class="dl" id="get" href="https://github.com/AKC-SHOPPING/tenga-releases/releases/latest/download/Tenga.apk">
+        <svg class="and" viewBox="0 0 48 48" fill="#0b5fe0" stroke="#0b5fe0" stroke-linecap="round" aria-hidden="true">
+          <path d="M10 20a14 14 0 0 1 28 0z" stroke="none"/><path d="M15 8 12 3M33 8l3-5" stroke-width="2"/>
+          <circle cx="19" cy="14" r="1.7" fill="#fff" stroke="none"/><circle cx="29" cy="14" r="1.7" fill="#fff" stroke="none"/>
+          <rect x="10" y="22" width="28" height="16" rx="3" stroke="none"/><rect x="3" y="22" width="5" height="13" rx="2.5" stroke="none"/><rect x="40" y="22" width="5" height="13" rx="2.5" stroke="none"/>
+          <rect x="16" y="36" width="5" height="9" rx="2.5" stroke="none"/><rect x="27" y="36" width="5" height="9" rx="2.5" stroke="none"/>
+        </svg>
+        <span class="dv"></span>
+        <span class="dt"><strong>Download for Android</strong><span>Version <span id="ver">1.0.0</span>, <span id="size">22.5 MB</span></span></span>
+        <span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg></span>
+      </a>
+      <div class="stats" aria-live="polite">
+        <div class="stat" id="stat-dl" hidden><b id="n-dl">0</b><span>downloads</span></div>
+        <div class="stat" id="stat-views" hidden><b id="n-views">0</b><span>page views</span></div>
+      </div>
     </div>
     <img class="art" src="images/tenga-art.jpg" alt="Tenga artwork: photos and videos flowing into a download tray" width="540" height="960">
   </div>
@@ -72,5 +106,48 @@
   </div>
 </footer>
 
+<script>
+(function(){
+  function el(id){return document.getElementById(id)}
+  function num(id,n){if(typeof n==='number'&&isFinite(n)){el('n-'+id).textContent=n.toLocaleString('en-US');el('stat-'+id).hidden=false}}
+  function cached(key){try{var o=JSON.parse(sessionStorage.getItem(key));if(o&&Date.now()-o.t<1800000)return o.v}catch(e){}return null}
+  function save(key,v){try{sessionStorage.setItem(key,JSON.stringify({t:Date.now(),v:v}))}catch(e){}}
+
+  // Version, size and downloads all come from the GitHub releases.
+  function release(i){
+    if(i.ver)el('ver').textContent=i.ver;
+    if(i.size)el('size').textContent=i.size;
+    num('dl',i.dl);
+  }
+  var r=cached('tenga_rel');
+  if(r){release(r)}
+  else{
+    fetch('https://api.github.com/repos/AKC-SHOPPING/tenga-releases/releases?per_page=100')
+      .then(function(x){if(!x.ok)throw 0;return x.json()})
+      .then(function(list){
+        var info={dl:0},latest=null;
+        list.forEach(function(rel){
+          if(!latest&&!rel.draft&&!rel.prerelease)latest=rel;
+          (rel.assets||[]).forEach(function(a){if(/\.apk$/i.test(a.name))info.dl+=a.download_count||0});
+        });
+        if(latest){
+          info.ver=latest.tag_name.replace(/^v/i,'');
+          (latest.assets||[]).forEach(function(a){if(a.name==='Tenga.apk')info.size=(a.size/1048576).toFixed(1)+' MB'});
+        }
+        save('tenga_rel',info);release(info);
+      }).catch(function(){});
+  }
+
+  // Page views: free shared counter (Abacus), counted once per browser session.
+  var v=cached('tenga_views');
+  if(v!==null){num('views',v)}
+  else{
+    fetch('https://abacus.jasoncameron.dev/hit/akc-shopping.github.io/tenga')
+      .then(function(x){if(!x.ok)throw 0;return x.json()})
+      .then(function(j){save('tenga_views',j.value);num('views',j.value)})
+      .catch(function(){});
+  }
+})();
+</script>
 </body>
 </html>
