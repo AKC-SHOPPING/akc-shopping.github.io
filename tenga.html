@@ -131,11 +131,10 @@
   function cached(key){try{var o=JSON.parse(sessionStorage.getItem(key));if(o&&Date.now()-o.t<1800000)return o.v}catch(e){}return null}
   function save(key,v){try{sessionStorage.setItem(key,JSON.stringify({t:Date.now(),v:v}))}catch(e){}}
 
-  // Version, size and downloads all come from the GitHub releases.
+  // Version and size come from the GitHub releases.
   function release(i){
     if(i.ver)el('ver').textContent=i.ver;
     if(i.size)el('size').textContent=i.size;
-    num('dl',i.dl);
   }
   var r=cached('tenga_rel');
   if(r){release(r)}
@@ -143,10 +142,9 @@
     fetch('https://api.github.com/repos/AKC-SHOPPING/tenga-releases/releases?per_page=100')
       .then(function(x){if(!x.ok)throw 0;return x.json()})
       .then(function(list){
-        var info={dl:0},latest=null;
+        var info={},latest=null;
         list.forEach(function(rel){
           if(!latest&&!rel.draft&&!rel.prerelease)latest=rel;
-          (rel.assets||[]).forEach(function(a){if(/\.apk$/i.test(a.name))info.dl+=a.download_count||0});
         });
         if(latest){
           info.ver=latest.tag_name.replace(/^v/i,'');
@@ -155,6 +153,24 @@
         save('tenga_rel',info);release(info);
       }).catch(function(){});
   }
+
+  // Downloads: a shared count of taps on the Download button, starting at 20.
+  var START=20,total=null,API='https://abacus.jasoncameron.dev/',KEY='/akc-shopping.github.io/tenga-downloads';
+  function setDl(v){
+    if(typeof v!=='number')return;
+    if(total===null||START+v>total){total=START+v;num('dl',total)}
+  }
+  fetch(API+'get'+KEY,{cache:'no-store'})
+    .then(function(x){if(x.status===404)return {value:0};if(!x.ok)throw 0;return x.json()})
+    .then(function(j){setDl(j.value)})
+    .catch(function(){});
+  el('get').addEventListener('click',function(){
+    if(total!==null){total++;num('dl',total)}
+    fetch(API+'hit'+KEY,{cache:'no-store',keepalive:true})
+      .then(function(x){if(!x.ok)throw 0;return x.json()})
+      .then(function(j){setDl(j.value)})
+      .catch(function(){});
+  });
 
   // Page views: free shared counter (Abacus), counted once per browser session.
   var v=cached('tenga_views');
