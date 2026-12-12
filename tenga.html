@@ -1,196 +1,153 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tenga: Save videos and photos from links</title>
-<meta name="description" content="Tenga saves videos and photos from a link to your phone. Choose the quality, pick the photos you want, and open them from your library.">
-<meta property="og:title" content="Tenga">
-<meta property="og:description" content="Save videos and photos from a link. An app by All Kind Choice Tech Ltd.">
-<link rel="icon" href="images/tenga-icon.png">
+<title>Tenga | Save videos and photos from links | All Kind Choice Tech Ltd</title>
+<meta name="description" content="Tenga saves videos and photos from supported links to your phone. Choose the quality, pick the photos you want and open them from your library.">
+<meta name="theme-color" content="#060b1f">
+<link rel="canonical" href="https://akc-shopping.github.io/tenga.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="All Kind Choice Tech Ltd">
+<meta property="og:title" content="Tenga | Save videos and photos from links | All Kind Choice Tech Ltd">
+<meta property="og:description" content="Tenga saves videos and photos from supported links to your phone. Choose the quality, pick the photos you want and open them from your library.">
+<meta property="og:url" content="https://akc-shopping.github.io/tenga.html">
+<meta property="og:image" content="https://akc-shopping.github.io/images/tenga-art.jpg">
+<meta property="og:image:alt" content="Tenga app">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tenga | Save videos and photos from links | All Kind Choice Tech Ltd">
+<meta name="twitter:description" content="Tenga saves videos and photos from supported links to your phone. Choose the quality, pick the photos you want and open them from your library.">
+<meta name="twitter:image" content="https://akc-shopping.github.io/images/tenga-art.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,800&display=swap" rel="stylesheet">
-<style>
-.dl{display:flex;align-items:center;gap:12px;width:100%;max-width:460px;background:#fff;color:var(--ink);text-decoration:none;border-radius:30px;padding:11px 12px 11px 18px;box-shadow:0 7px 0 #062f8f;transition:transform .15s,box-shadow .15s}
-.dl:hover{transform:translateY(3px);box-shadow:0 4px 0 #062f8f}
-.dl:active{transform:translateY(7px);box-shadow:0 0 0 #062f8f}
-.dl .and{width:38px;height:38px;flex:none}
-.dl .dv{width:2px;align-self:stretch;margin:4px 2px;background:#c5d6fa;flex:none}
-.dl .dt{flex:1;min-width:0;display:flex;flex-direction:column}
-.dl .dt strong{font-family:"Montserrat","Segoe UI",Arial,sans-serif;font-style:italic;font-weight:800;color:var(--blue);font-size:clamp(15px,4.6vw,21px);line-height:1.15;letter-spacing:-.02em}
-.dl .dt>span{font-size:13px;color:#555;font-weight:500;margin-top:3px}
-.dl .go{width:48px;height:48px;border-radius:50%;background:var(--blue);display:grid;place-items:center;flex:none}
-.dl .go svg{width:23px;height:23px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.stats{display:flex;gap:32px;margin-top:30px}
-.stat{display:flex;flex-direction:column}
-.stat[hidden]{display:none}
-.stat b{font-family:var(--head);font-weight:800;font-size:clamp(24px,7vw,34px);line-height:1;letter-spacing:-.03em}
-.stat span{font-size:13px;color:#d6e3ff;margin-top:6px;font-weight:600}
-@media (max-width:420px){.dl .dv{display:none}.dl .and{width:30px;height:30px}.dl .go{width:40px;height:40px}.dl .go svg{width:20px;height:20px}.dl{padding:10px 10px 10px 14px;gap:10px}}
-@media (prefers-reduced-motion:reduce){.dl{transition:none}}
-.phone-wrap{width:286px;max-width:100%;min-width:0;margin:0 auto}
-.phone{background:#161110;border:9px solid #161110;border-radius:40px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,40,.5)}
-.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:30px}
-.slides::-webkit-scrollbar{display:none}
-.slides img{flex:0 0 100%;width:100%;height:auto;aspect-ratio:540/1154;display:block;scroll-snap-align:center;background:#fff}
-.pager{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:22px}
-.arr{width:40px;height:40px;border-radius:50%;border:2px solid rgba(255,255,255,.75);background:transparent;cursor:pointer;position:relative;flex:none}
-.arr::before{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff}
-.prev::before{transform:translate(-30%,-50%) rotate(45deg)}.next::before{transform:translate(-70%,-50%) rotate(-135deg)}
-.dots{display:flex;gap:8px}.dots button{width:9px;height:9px;border-radius:5px;border:0;padding:0;background:rgba(255,255,255,.45);cursor:pointer;transition:width .2s}
-.dots button.on{width:24px;background:#fff}button:focus-visible,.slides:focus-visible{outline:3px solid #ffd54a;outline-offset:3px}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
-
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="./"><img src="images/akc-mark.png" alt=""><span>All Kind Choice Tech</span></a>
-    <nav><a href="./">← All apps</a></nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="All Kind Choice Tech Ltd, home"><svg viewBox="0 0 48 48" role="img" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0c1431"/>
+<path d="M26.2 8h5.6L41 40h-6.8z" fill="#e5161d"/>
+<path d="M27 8h-4.6L9 40h7.2l7.2-21z" fill="#f4f6ff"/>
+<ellipse cx="24" cy="26" rx="19" ry="6.4" transform="rotate(-24 24 26)" fill="none" stroke="#e5161d" stroke-width="3.4" stroke-dasharray="46 14" stroke-linecap="round"/>
+<g fill="#fff"><rect x="21.2" y="30" width="2.6" height="2.6" rx=".6"/><rect x="24.8" y="30" width="2.6" height="2.6" rx=".6"/><rect x="21.2" y="33.6" width="2.6" height="2.6" rx=".6"/><rect x="24.8" y="33.6" width="2.6" height="2.6" rx=".6"/></g>
+<g fill="#e5161d"><rect x="35" y="7" width="3.4" height="3.4" rx=".7"/></g><g fill="#fff" opacity=".85"><rect x="39.4" y="11" width="2.4" height="2.4" rx=".5"/></g></svg><span>All Kind Choice<small>Tech Ltd</small></span></a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span></button>
+    <ul class="nav-links" id="nav-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="products.html" aria-current="page">Products</a></li><li><a href="services.html">Services</a></li><li><a href="contact.html">Contact</a></li><li><a class="btn btn-primary" href="contact.html">Let’s Talk</a></li></ul>
   </div>
 </header>
-
-<main>
-<div class="app-hero">
-  <div class="wrap">
+<main id="main">
+<section class="page-hero app-hero"><div class="orbit" aria-hidden="true"><svg viewBox="0 0 800 800" fill="none">
+<defs><linearGradient id="og10" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e5161d" stop-opacity=".9"/><stop offset=".5" stop-color="#2f6bff" stop-opacity=".55"/><stop offset="1" stop-color="#2f6bff" stop-opacity="0"/></linearGradient></defs>
+<ellipse cx="400" cy="400" rx="385" ry="150" transform="rotate(-24 400 400)" stroke="url(#og10)" stroke-width="2"/>
+<ellipse cx="400" cy="400" rx="300" ry="115" transform="rotate(-24 400 400)" stroke="#fff" stroke-opacity=".12"/>
+<ellipse cx="400" cy="400" rx="215" ry="82" transform="rotate(-24 400 400)" stroke="#fff" stroke-opacity=".08"/>
+<circle cx="716" cy="267" r="8" fill="#e5161d"/><circle cx="716" cy="267" r="18" stroke="#e5161d" stroke-opacity=".35"/>
+</svg></div>
+  <div class="wrap hero-grid">
     <div>
-      <img class="icon" src="images/tenga-icon.png" alt="Tenga app icon" width="84" height="84">
+      <div class="app-id"><img src="images/tenga-icon.png" alt="Tenga app icon" width="84" height="84"><span class="badge" style="--acc:#5b8cff;color:#8fb0ff">An app by All Kind Choice Tech Ltd</span></div>
       <h1>Tenga</h1>
-      <p>Paste a link, choose the quality, and save the video or photos to your phone. No account needed.</p>
-
-      <a class="dl" id="get" href="https://github.com/AKC-SHOPPING/tenga-releases/releases/latest/download/Tenga.apk">
-        <svg class="and" viewBox="0 0 48 48" fill="#0b5fe0" stroke="#0b5fe0" stroke-linecap="round" aria-hidden="true">
-          <path d="M10 20a14 14 0 0 1 28 0z" stroke="none"/><path d="M15 8 12 3M33 8l3-5" stroke-width="2"/>
-          <circle cx="19" cy="14" r="1.7" fill="#fff" stroke="none"/><circle cx="29" cy="14" r="1.7" fill="#fff" stroke="none"/>
-          <rect x="10" y="22" width="28" height="16" rx="3" stroke="none"/><rect x="3" y="22" width="5" height="13" rx="2.5" stroke="none"/><rect x="40" y="22" width="5" height="13" rx="2.5" stroke="none"/>
-          <rect x="16" y="36" width="5" height="9" rx="2.5" stroke="none"/><rect x="27" y="36" width="5" height="9" rx="2.5" stroke="none"/>
-        </svg>
-        <span class="dv"></span>
-        <span class="dt"><strong>Download for Android</strong><span>Version <span id="ver">1.0.0</span>, <span id="size">22.5 MB</span></span></span>
-        <span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg></span>
-      </a>
-      <div class="stats" aria-live="polite">
-        <div class="stat" id="stat-dl" hidden><b id="n-dl">0</b><span>downloads</span></div>
-        <div class="stat" id="stat-views" hidden><b id="n-views">0</b><span>page views</span></div>
-      </div>
+      <p class="lead">Paste a link, choose the quality, and save the video or photos to your phone. No account needed.</p>
+      <div class="cta-row"><a class="btn btn-primary" id="get" href="https://github.com/AKC-SHOPPING/tenga-releases/releases/latest/download/Tenga.apk" rel="noopener">Download for Android <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg></a><a class="btn btn-ghost" href="products.html">All products</a></div>
+      <p class="dl-meta">Android · Version <span id="ver">1.0.0</span> · <span id="size">22.5 MB</span></p>
+      <div class="dl-stats" aria-live="polite"><div class="st" id="stat-dl" hidden><b id="n-dl">0</b><span>downloads</span></div><div class="st" id="stat-views" hidden><b id="n-views">0</b><span>page views</span></div></div>
     </div>
-    <div class="phone-wrap"><div class="phone"><div class="slides" id="slides" tabindex="0" aria-label="App screenshots. Swipe to see more.">
-          <img src="images/tenga-1.jpg" alt="Video with three quality options and file sizes" width="540" height="1154">
-          <img src="images/tenga-2.jpg" alt="Photo post with 12 photos to select" width="540" height="1154" loading="lazy">
-          <img src="images/tenga-3.jpg" alt="Photo post with 10 photos to select" width="540" height="1154" loading="lazy">
-          <img src="images/tenga-4.jpg" alt="Instagram video ready to download" width="540" height="1154" loading="lazy">
-          <img src="images/tenga-5.jpg" alt="Facebook video ready to download" width="540" height="1154" loading="lazy">
-          <img src="images/tenga-6.jpg" alt="Cartoon video ready to download" width="540" height="1154" loading="lazy">
-</div></div><div class="pager"><button class="arr prev" id="prev" type="button" aria-label="Previous screen"></button><div class="dots" id="dots"></div><button class="arr next" id="next" type="button" aria-label="Next screen"></button></div></div>
-  </div>
-</div>
-
-<section>
-  <div class="wrap">
-    <h2>Save what you need, the way you want</h2>
-    <p class="sub">Simple, fast, and kept on your phone.</p>
-    <div class="feats">
-      <div class="feat"><h3>Videos in your quality</h3><p>Pick from up to three quality options, from best to lowest, with the file size shown.</p></div>
-      <div class="feat"><h3>Choose your photos</h3><p>For photo posts, tap the ones you want, or save them all at once.</p></div>
-      <div class="feat"><h3>Your own folder</h3><p>Everything is saved to a Tenga folder in your gallery.</p></div>
-      <div class="feat"><h3>A library of downloads</h3><p>Open any video or photo with the player or viewer you prefer.</p></div>
-      <div class="feat"><h3>Light and dark</h3><p>Match your phone or choose your own look in Settings.</p></div>
-      <div class="feat"><h3>No account</h3><p>Tenga doesn’t ask for your name or email.</p></div>
-    </div>
-    <p class="note">Not every link can be downloaded. Private posts, and links some platforms protect, may not work. Only download content you own or have permission to use.</p>
+    <div class="slider"><div class="phone"><div class="slides" id="slides" tabindex="0" aria-label="App screenshots. Swipe to see more.">
+      <img src="images/tenga-1.jpg" alt="Video with three quality options and file sizes" width="540" height="1154">
+      <img src="images/tenga-2.jpg" alt="Photo post with 12 photos to select" width="540" height="1154" loading="lazy">
+      <img src="images/tenga-3.jpg" alt="Photo post with 10 photos to select" width="540" height="1154" loading="lazy">
+      <img src="images/tenga-4.jpg" alt="Instagram video ready to download" width="540" height="1154" loading="lazy">
+      <img src="images/tenga-5.jpg" alt="Facebook video ready to download" width="540" height="1154" loading="lazy">
+      <img src="images/tenga-6.jpg" alt="Cartoon video ready to download" width="540" height="1154" loading="lazy">
+    </div></div><div class="pager"><button class="arr prev" id="prev" type="button" aria-label="Previous screen"></button><div class="dots" id="dots"></div><button class="arr next" id="next" type="button" aria-label="Next screen"></button></div></div>
   </div>
 </section>
-
-<section class="band" id="install">
-  <div class="wrap">
-    <h2>How to use Tenga</h2>
-    <ol class="steps">
-      <li><b>Copy a link</b><p>Find a video or photo on a social network and copy its link.</p></li>
-      <li><b>Paste and tap Get link</b><p>Paste it in Tenga and tap Get link.</p></li>
-      <li><b>Download</b><p>Choose the quality or the photos, then tap Download. Your files are in the Tenga folder.</p></li>
-    </ol>
-    <p class="note">Tenga isn’t on the Play Store yet, so Android asks you to confirm the install. If it says your phone isn’t allowed to install unknown apps, tap Settings and turn on Allow from this source. If Play Protect warns you, tap More details, then Install without scanning.</p>
+<section class="white"><div class="wrap">
+  <div class="rv"><div class="eyebrow">Features</div><h2 style="max-width:14em">Save what you need, the way you want</h2></div>
+  <div class="fgrid">
+    <div class="fi rv"><h3>Videos in your quality</h3><p>Pick from up to three quality options, from best to lowest, with the file size shown.</p></div>
+    <div class="fi rv"><h3>Choose your photos</h3><p>For photo posts, tap the ones you want, or save them all at once.</p></div>
+    <div class="fi rv"><h3>Your own folder</h3><p>Everything is saved to a Tenga folder in your gallery.</p></div>
+    <div class="fi rv"><h3>A library of downloads</h3><p>Open any video or photo with the player or viewer you prefer.</p></div>
+    <div class="fi rv"><h3>Light and dark</h3><p>Match your phone or choose your own look in Settings.</p></div>
+    <div class="fi rv"><h3>No account</h3><p>Tenga doesn’t ask for your name or email.</p></div>
   </div>
-</section>
+  <p class="note rv">Not every link can be downloaded. Private posts, and links some platforms protect, may not work. Only download content you own or have permission to use.</p>
+</div></section>
+<section id="install"><div class="wrap">
+  <div class="rv"><div class="eyebrow">How to use Tenga</div><h2>Three steps</h2></div>
+  <ol class="howto">
+    <li class="rv"><b>Copy a link</b><p>Find a video or photo on a social network and copy its link.</p></li>
+    <li class="rv"><b>Paste and tap Get link</b><p>Paste it in Tenga and tap Get link.</p></li>
+    <li class="rv"><b>Download</b><p>Choose the quality or the photos, then tap Download. Your files are in the Tenga folder.</p></li>
+  </ol>
+  <p class="note rv">Tenga isn’t on the Play Store yet, so Android asks you to confirm the install. If it says your phone isn’t allowed to install unknown apps, tap Settings and turn on Allow from this source. If Play Protect warns you, tap More details, then Install without scanning.</p>
+</div></section>
+<section class="cta"><div class="wrap"><div class="orbit" aria-hidden="true"><svg viewBox="0 0 800 800" fill="none">
+<defs><linearGradient id="og11" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e5161d" stop-opacity=".9"/><stop offset=".5" stop-color="#2f6bff" stop-opacity=".55"/><stop offset="1" stop-color="#2f6bff" stop-opacity="0"/></linearGradient></defs>
+<ellipse cx="400" cy="400" rx="385" ry="150" transform="rotate(-24 400 400)" stroke="url(#og11)" stroke-width="2"/>
+<ellipse cx="400" cy="400" rx="300" ry="115" transform="rotate(-24 400 400)" stroke="#fff" stroke-opacity=".12"/>
+<ellipse cx="400" cy="400" rx="215" ry="82" transform="rotate(-24 400 400)" stroke="#fff" stroke-opacity=".08"/>
+<circle cx="716" cy="267" r="8" fill="#e5161d"/><circle cx="716" cy="267" r="18" stroke="#e5161d" stroke-opacity=".35"/>
+</svg></div><div class="rv"><h2>Questions about Tenga?</h2><p>Send us your feedback or support request and we will get back to you.</p></div><a class="btn btn-white" href="contact.html">Let’s Talk <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></section>
 </main>
-
-<footer>
+<footer class="site-footer">
   <div class="wrap">
-    <div>Tenga is an app by All Kind Choice (AKC) Tech Ltd, made in Malawi 🇲🇼</div>
-    <div><a href="mailto:allkindchoicetechltd@gmail.com">Contact support</a> · <a href="./">All apps</a></div>
+    <div class="f-grid">
+      <div class="f-about">
+        <a class="brand" href="index.html"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0c1431"/>
+<path d="M26.2 8h5.6L41 40h-6.8z" fill="#e5161d"/>
+<path d="M27 8h-4.6L9 40h7.2l7.2-21z" fill="#f4f6ff"/>
+<ellipse cx="24" cy="26" rx="19" ry="6.4" transform="rotate(-24 24 26)" fill="none" stroke="#e5161d" stroke-width="3.4" stroke-dasharray="46 14" stroke-linecap="round"/>
+<g fill="#fff"><rect x="21.2" y="30" width="2.6" height="2.6" rx=".6"/><rect x="24.8" y="30" width="2.6" height="2.6" rx=".6"/><rect x="21.2" y="33.6" width="2.6" height="2.6" rx=".6"/><rect x="24.8" y="33.6" width="2.6" height="2.6" rx=".6"/></g>
+<g fill="#e5161d"><rect x="35" y="7" width="3.4" height="3.4" rx=".7"/></g><g fill="#fff" opacity=".85"><rect x="39.4" y="11" width="2.4" height="2.4" rx=".5"/></g></svg><span>All Kind Choice<small>Tech Ltd</small></span></a>
+        <p>A technology company from Malawi building digital products and solutions that simplify everyday life.</p>
+      </div>
+      <div><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><h4>Products</h4><ul><li><a href="akc-shopping-app/">AKC Shopping</a></li><li><a href="tenga.html">Tenga</a></li><li><a href="campusnest.html">CampusNest</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="legal/terms.html">Terms and Conditions</a></li><li><a href="legal/privacy.html">Privacy Policy</a></li><li><a href="legal/">All policies</a></li></ul></div>
+    </div>
+    <div class="f-base"><span>© 2026 All Kind Choice Tech Ltd. All rights reserved.</span><span><a href="mailto:allkindchoicetechltd@gmail.com" style="text-decoration:none">allkindchoicetechltd@gmail.com</a></span></div>
   </div>
 </footer>
-
+<script src="main.js" defer></script>
 <script>
 (function(){
   function el(id){return document.getElementById(id)}
-  function num(id,n){if(typeof n==='number'&&isFinite(n)){el('n-'+id).textContent=n.toLocaleString('en-US');el('stat-'+id).hidden=false}}
+  function num(id,n){if(typeof n==='number'&&isFinite(n)&&n>0){el('n-'+id).textContent=n.toLocaleString('en-US');el('stat-'+id).hidden=false}}
   function cached(key){try{var o=JSON.parse(sessionStorage.getItem(key));if(o&&Date.now()-o.t<1800000)return o.v}catch(e){}return null}
   function save(key,v){try{sessionStorage.setItem(key,JSON.stringify({t:Date.now(),v:v}))}catch(e){}}
-
-  // Version and size come from the GitHub releases.
-  function release(i){
-    if(i.ver)el('ver').textContent=i.ver;
-    if(i.size)el('size').textContent=i.size;
-  }
+  // Version and size come from the latest GitHub release.
+  function release(i){if(i.ver)el('ver').textContent=i.ver;if(i.size)el('size').textContent=i.size}
   var r=cached('tenga_rel');
-  if(r){release(r)}
-  else{
+  if(r){release(r)}else{
     fetch('https://api.github.com/repos/AKC-SHOPPING/tenga-releases/releases?per_page=100')
       .then(function(x){if(!x.ok)throw 0;return x.json()})
       .then(function(list){
         var info={},latest=null;
-        list.forEach(function(rel){
-          if(!latest&&!rel.draft&&!rel.prerelease)latest=rel;
-        });
-        if(latest){
-          info.ver=latest.tag_name.replace(/^v/i,'');
-          (latest.assets||[]).forEach(function(a){if(a.name==='Tenga.apk')info.size=(a.size/1048576).toFixed(1)+' MB'});
-        }
+        list.forEach(function(rel){if(!latest&&!rel.draft&&!rel.prerelease)latest=rel});
+        if(latest){info.ver=latest.tag_name.replace(/^v/i,'');(latest.assets||[]).forEach(function(a){if(a.name==='Tenga.apk')info.size=(a.size/1048576).toFixed(1)+' MB'})}
         save('tenga_rel',info);release(info);
       }).catch(function(){});
   }
-
-  // Downloads: a shared count of taps on the Download button, starting at 20.
-  var START=20,total=null,API='https://abacus.jasoncameron.dev/',KEY='/akc-shopping.github.io/tenga-downloads';
-  function setDl(v){
-    if(typeof v!=='number')return;
-    if(total===null||START+v>total){total=START+v;num('dl',total)}
-  }
-  fetch(API+'get'+KEY,{cache:'no-store'})
-    .then(function(x){if(x.status===404)return {value:0};if(!x.ok)throw 0;return x.json()})
-    .then(function(j){setDl(j.value)})
-    .catch(function(){});
+  // Downloads: a shared count of taps on the Download button (real count, no offset).
+  var total=null,API='https://abacus.jasoncameron.dev/',KEY='/akc-shopping.github.io/tenga-downloads';
+  function setDl(v){if(typeof v!=='number')return;if(total===null||v>total){total=v;num('dl',total)}}
+  fetch(API+'get'+KEY,{cache:'no-store'}).then(function(x){if(x.status===404)return {value:0};if(!x.ok)throw 0;return x.json()}).then(function(j){setDl(j.value)}).catch(function(){});
   el('get').addEventListener('click',function(){
     if(total!==null){total++;num('dl',total)}
-    fetch(API+'hit'+KEY,{cache:'no-store',keepalive:true})
-      .then(function(x){if(!x.ok)throw 0;return x.json()})
-      .then(function(j){setDl(j.value)})
-      .catch(function(){});
+    fetch(API+'hit'+KEY,{cache:'no-store',keepalive:true}).then(function(x){if(!x.ok)throw 0;return x.json()}).then(function(j){setDl(j.value)}).catch(function(){});
   });
-
   // Page views: free shared counter (Abacus), counted once per browser session.
   var v=cached('tenga_views');
-  if(v!==null){num('views',v)}
-  else{
-    fetch('https://abacus.jasoncameron.dev/hit/akc-shopping.github.io/tenga')
-      .then(function(x){if(!x.ok)throw 0;return x.json()})
-      .then(function(j){save('tenga_views',j.value);num('views',j.value)})
-      .catch(function(){});
+  if(v!==null){num('views',v)}else{
+    fetch('https://abacus.jasoncameron.dev/hit/akc-shopping.github.io/tenga').then(function(x){if(!x.ok)throw 0;return x.json()}).then(function(j){save('tenga_views',j.value);num('views',j.value)}).catch(function(){});
   }
 })();
 </script>
-<script>
-(function(){var sl=document.getElementById('slides'),dots=document.getElementById('dots'),n=sl.children.length,t;
-function cur(){return Math.round(sl.scrollLeft/sl.clientWidth)}
-function go(i){sl.scrollTo({left:i*sl.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
-function mark(){var c=cur();for(var k=0;k<n;k++)dots.children[k].className=k===c?'on':''}
-for(var i=0;i<n;i++){(function(i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Show screen '+(i+1));b.onclick=function(){go(i)};dots.appendChild(b)})(i)}
-sl.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(mark,60)});
-document.getElementById('prev').onclick=function(){go(Math.max(0,cur()-1))};
-document.getElementById('next').onclick=function(){go(Math.min(n-1,cur()+1))};mark()})();
-</script></body>
+
+</body>
 </html>
