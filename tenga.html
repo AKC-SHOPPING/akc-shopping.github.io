@@ -31,6 +31,17 @@
 .stat span{font-size:13px;color:#d6e3ff;margin-top:6px;font-weight:600}
 @media (max-width:420px){.dl .dv{display:none}.dl .and{width:30px;height:30px}.dl .go{width:40px;height:40px}.dl .go svg{width:20px;height:20px}.dl{padding:10px 10px 10px 14px;gap:10px}}
 @media (prefers-reduced-motion:reduce){.dl{transition:none}}
+.phone-wrap{width:286px;max-width:100%;min-width:0;margin:0 auto}
+.phone{background:#161110;border:9px solid #161110;border-radius:40px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,40,.5)}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:30px}
+.slides::-webkit-scrollbar{display:none}
+.slides img{flex:0 0 100%;width:100%;height:auto;aspect-ratio:540/1154;display:block;scroll-snap-align:center;background:#fff}
+.pager{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:22px}
+.arr{width:40px;height:40px;border-radius:50%;border:2px solid rgba(255,255,255,.75);background:transparent;cursor:pointer;position:relative;flex:none}
+.arr::before{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff}
+.prev::before{transform:translate(-30%,-50%) rotate(45deg)}.next::before{transform:translate(-70%,-50%) rotate(-135deg)}
+.dots{display:flex;gap:8px}.dots button{width:9px;height:9px;border-radius:5px;border:0;padding:0;background:rgba(255,255,255,.45);cursor:pointer;transition:width .2s}
+.dots button.on{width:24px;background:#fff}button:focus-visible,.slides:focus-visible{outline:3px solid #ffd54a;outline-offset:3px}
 </style>
 </head>
 <body>
@@ -66,7 +77,14 @@
         <div class="stat" id="stat-views" hidden><b id="n-views">0</b><span>page views</span></div>
       </div>
     </div>
-    <img class="art" src="images/tenga-art.jpg" alt="Tenga artwork: photos and videos flowing into a download tray" width="540" height="960">
+    <div class="phone-wrap"><div class="phone"><div class="slides" id="slides" tabindex="0" aria-label="App screenshots. Swipe to see more.">
+          <img src="images/tenga-1.jpg" alt="Video with three quality options and file sizes" width="540" height="1154">
+          <img src="images/tenga-2.jpg" alt="Photo post with 12 photos to select" width="540" height="1154" loading="lazy">
+          <img src="images/tenga-3.jpg" alt="Photo post with 10 photos to select" width="540" height="1154" loading="lazy">
+          <img src="images/tenga-4.jpg" alt="Instagram video ready to download" width="540" height="1154" loading="lazy">
+          <img src="images/tenga-5.jpg" alt="Facebook video ready to download" width="540" height="1154" loading="lazy">
+          <img src="images/tenga-6.jpg" alt="Cartoon video ready to download" width="540" height="1154" loading="lazy">
+</div></div><div class="pager"><button class="arr prev" id="prev" type="button" aria-label="Previous screen"></button><div class="dots" id="dots"></div><button class="arr next" id="next" type="button" aria-label="Next screen"></button></div></div>
   </div>
 </div>
 
@@ -149,5 +167,14 @@
   }
 })();
 </script>
-</body>
+<script>
+(function(){var sl=document.getElementById('slides'),dots=document.getElementById('dots'),n=sl.children.length,t;
+function cur(){return Math.round(sl.scrollLeft/sl.clientWidth)}
+function go(i){sl.scrollTo({left:i*sl.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+function mark(){var c=cur();for(var k=0;k<n;k++)dots.children[k].className=k===c?'on':''}
+for(var i=0;i<n;i++){(function(i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Show screen '+(i+1));b.onclick=function(){go(i)};dots.appendChild(b)})(i)}
+sl.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(mark,60)});
+document.getElementById('prev').onclick=function(){go(Math.max(0,cur()-1))};
+document.getElementById('next').onclick=function(){go(Math.min(n-1,cur()+1))};mark()})();
+</script></body>
 </html>
