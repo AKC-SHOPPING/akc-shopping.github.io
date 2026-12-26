@@ -48,12 +48,13 @@
 </svg></div>
   <div class="wrap hero-grid">
     <div>
-      <div class="app-id"><img src="images/campusnest-icon.png" alt="CampusNest app icon" width="84" height="84"><span class="badge" style="color:#3ddc84">Coming soon</span></div>
+      <div class="app-id"><img src="images/campusnest-icon.png" alt="CampusNest app icon" width="84" height="84"><span class="badge" style="color:#3ddc84">Available for Android</span></div>
       <h1>CampusNest</h1>
       <p class="lead"><strong style="color:#fff;font-weight:600">Your perfect student home, just a click away.</strong><br>CampusNest helps students discover and book hostels, and helps hostel owners manage their accommodation businesses.</p>
-      <div class="cta-row"><span class="btn btn-off" aria-disabled="true">Coming soon</span><a class="btn btn-ghost" href="contact.html">Ask about CampusNest</a></div>
+      <div class="cta-row"><a class="btn btn-primary" href="https://github.com/AKC-SHOPPING/campusnest-releases/releases/latest/download/CampusNest.apk" rel="noopener">Download for Android <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg></a><a class="btn btn-ghost" href="contact.html">Ask about CampusNest</a></div>
     </div>
-    <div class="slider"><div class="phone"><img src="images/campusnest-art.jpg" alt="CampusNest: student hostel buildings and gardens, with the words Find, Book, Live" width="720" height="1279"></div></div>
+    <div class="slider"><div class="phone"><div class="slides" id="slides" tabindex="0" aria-label="App screenshots. Swipe to see more."><img src="images/campusnest-1.jpg" alt="CampusNest: Search for stays by school and monthly budget" width="540" height="1154"><img src="images/campusnest-2.jpg" alt="CampusNest: Hostel page with photos and Message and Call buttons" width="540" height="1154" loading="lazy"><img src="images/campusnest-3.jpg" alt="CampusNest: Dormitory room with price and beds left" width="540" height="1154" loading="lazy"><img src="images/campusnest-4.jpg" alt="CampusNest: Facilities, location and house rules" width="540" height="1154" loading="lazy"></div></div>
+      <div class="pager"><button class="arr prev" id="prev" type="button" aria-label="Previous screen"></button><div class="dots" id="dots"></div><button class="arr next" id="next" type="button" aria-label="Next screen"></button></div></div>
   </div>
 </section>
 <section class="white"><div class="wrap">
@@ -93,5 +94,17 @@
   </div>
 </footer>
 <script src="main.js" defer></script>
+<script>
+(function(){
+  var s=document.getElementById('slides'),hold=0;
+  if(!s)return;
+  ['pointerdown','touchstart','keydown'].forEach(function(e){s.parentNode.parentNode.addEventListener(e,function(){hold=Date.now()+8000},{passive:true})});
+  setInterval(function(){
+    if(Date.now()<hold||document.hidden)return;
+    var i=(Math.round(s.scrollLeft/s.clientWidth)+1)%s.children.length;
+    s.scrollTo({left:i*s.clientWidth,behavior:'smooth'});
+  },3500);
+})();
+</script>
 </body>
 </html>
